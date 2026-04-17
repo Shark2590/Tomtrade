@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+    --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --radius-3xl: 20px;
+    --radius-4xl: 24px;
+    --radius-5xl: 30px;
+    
+    --color-main-blue: #3B82F6;
+    --color-soft-blue: #DBEAFE;
+    --color-cute-pink: #F472B6;
+    --color-fresh-green: #10B981;
+    --color-warning-red: #EF4444;
+    --color-bg-color: #F0F9FF;
+    --color-card-bg: #FFFFFF;
+    
+    --color-border: #DBEAFE;
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    --animate-marquee: marquee 30s linear infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    @apply bg-bg-color text-slate-800 font-sans;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+  
+  .card-artistic {
+    @apply bg-white rounded-[20px] p-4 shadow-[0_4px_15px_rgba(59,130,246,0.1)] border-2 border-soft-blue;
+  }
+
+  .btn-artistic {
+    @apply font-bold rounded-lg transition-all active:scale-95;
+  }
+}
+
+@layer utilities {
+  .pause-marquee {
+    animation-play-state: paused;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
